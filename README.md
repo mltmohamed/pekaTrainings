@@ -78,7 +78,24 @@ pourra remplacer les fichiers de `src/data/` par une API ou un CMS sans toucher 
 Durées, tarifs, prérequis, dates de sessions, certifications délivrées, avis et statistiques : ces informations
 n'ont pas été fournies par le centre. Le site invite à les demander. Pour les ajouter, compléter `trainings.ts`.
 
-## Déploiement sur un VPS (Nginx)
+## Version de test sur le VPS (proxy Caddy commun)
+
+Le VPS héberge plusieurs applications derrière un proxy Caddy (`/opt/proxy`, réseau Docker `web`).
+Le site y tourne dans un conteneur `nginx:alpine` (`/opt/peka-web`), sans port publié :
+
+```bash
+bash deploy/vps/deploy.sh                      # build + envoi + bascule + rechargement de Caddy
+# en ligne sur https://peka.baarasoftbymoh.com (noindex : non référencé par Google)
+```
+
+Le script garde la version précédente (`/opt/peka-web/dist.precedent`) et valide la configuration Caddy
+avant de la recharger (restauration automatique en cas d'erreur). Pour revenir en arrière :
+`ssh mohvps "cd /opt/peka-web && mv dist dist.casse && mv dist.precedent dist && docker compose restart"`.
+
+Lors du passage au domaine définitif : modifier le domaine dans `deploy/vps/peka-web.caddy`, retirer la ligne
+`X-Robots-Tag "noindex"`, puis `bash deploy/vps/deploy.sh mohvps https://www.domaine-definitif.com`.
+
+## Déploiement sur un VPS dédié (Nginx)
 
 1. **Build** (en local ou sur le serveur, avec Node ≥ 20) :
 

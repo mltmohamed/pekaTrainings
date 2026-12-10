@@ -1,0 +1,14 @@
+# Site PEKA TRAINING CENTER (/opt/peka-web) — version de test pour le client.
+# Copié dans /opt/proxy/sites/peka-web.caddy. noindex : à retirer lors du passage
+# sur le domaine définitif.
+peka.baarasoftbymoh.com {
+	encode zstd gzip
+	reverse_proxy peka-web:80
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Robots-Tag "noindex"
+		-Server
+	}
+}
