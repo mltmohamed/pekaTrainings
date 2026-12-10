@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Polices auto-hébergées : aucun appel à un service externe. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+
+/*
+ * Polices de secours aux mêmes dimensions que les polices web (valeurs @capsizecss) :
+ * le remplacement de police ne décale plus la mise en page (CLS).
+ */
+@font-face {
+  font-family: "Plus Jakarta Sans Variable Fallback";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 98.8763%;
+  descent-override: 21.147%;
+  line-gap-override: 0%;
+  size-adjust: 104.9796%;
+}
+
+@font-face {
+  font-family: "Inter Variable Fallback";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 90.4365%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
+  size-adjust: 107.1194%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  ascent-override: 117.9435%;
+  descent-override: 36.9318%;
+  line-gap-override: 0%;
+  size-adjust: 83.9385%;
+}
+
+/*
+ * Palette dérivée du logo PEKA :
+ * bleu nuit / bleu médical (lettrage « PEKA »), vert (« CENTER »),
+ * et les quatre couleurs des pictogrammes de formations.
+ */
+@theme {
+  --font-sans: "Inter Variable", "Inter Variable Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans Variable Fallback", ui-sans-serif, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+
+  --color-ink: #0f1b33;
+  --color-muted: #4f5d75;
+  --color-line: #dfe7f1;
+
+  --color-navy-950: #061733;
+  --color-navy-900: #0b2552;
+  --color-navy-800: #12336c;
+
+  --color-brand-700: #163f86;
+  --color-brand-600: #1b4fa0;
+  --color-brand-500: #2a64c0;
+  --color-brand-200: #c4d8f2;
+  --color-brand-100: #e4eefa;
+  --color-brand-50: #f3f8fd;
+
+  --color-care-700: #1f6f1c;
+  --color-care-600: #2a8526;
+  --color-care-500: #3ba935;
+  --color-care-100: #e4f4e2;
+
+  --color-accent-red: #c9252c;
+  --color-accent-blue: #1b4fa0;
+  --color-accent-green: #2a8526;
+  --color-accent-orange: #a84f08;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(11 37 82 / 0.04), 0 12px 32px -12px rgb(11 37 82 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 37 82 / 0.06), 0 24px 48px -16px rgb(11 37 82 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-navy-900;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-navy-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Mot-clé en italique éditorial dans les titres. */
+  .text-editorial {
+    @apply font-serif font-normal italic;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.18em] text-brand-600 uppercase;
+  }
+}
+
+/*
+ * Rendu différé des sections hors écran : le navigateur ne calcule leur mise en page
+ * qu'à l'approche (gain important sur le temps de blocage au chargement).
+ */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/*
+ * Apparition au défilement.
+ * Le contenu reste visible sans JavaScript : la classe `js` est posée sur <html>
+ * par un script inline avant le rendu.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Le tracé se dessine de gauche à droite (dévoilement, compatible avec non-scaling-stroke). */
+  @keyframes ecg-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .ecg-animate {
+    animation: ecg-draw 2.4s cubic-bezier(0.6, 0, 0.3, 1) 0.3s both;
+  }
+}
