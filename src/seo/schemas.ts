@@ -16,7 +16,7 @@ export function organizationSchema() {
     "@id": organizationId(),
     name: site.name,
     alternateName: "PEKA Training Center Bamako",
-    slogan: site.motto.join(" • "),
+    slogan: site.motto,
     description: site.description,
     url: absoluteUrl("/"),
     logo: absoluteUrl(site.logo.png),

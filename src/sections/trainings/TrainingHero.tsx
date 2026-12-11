@@ -59,7 +59,7 @@ export function TrainingHero({ training, breadcrumbs }: TrainingHeroProps) {
               photo={training.photo}
               priority
               sizes="(min-width: 1024px) 40vw, 92vw"
-              className="aspect-[4/3] lg:aspect-[4/4.6]"
+              className="aspect-[3/2]"
             />
           </div>
         </div>

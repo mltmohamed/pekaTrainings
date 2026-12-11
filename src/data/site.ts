@@ -4,6 +4,7 @@
  * (en-tête, pied de page, contact, données structurées).
  */
 
+/** Numéro affiché avec des espaces insécables (\u00a0) : il ne se coupe jamais en fin de ligne. */
 export interface PhoneNumber {
   /** Format d'affichage. */
   display: string;
@@ -27,7 +28,7 @@ export interface SocialLink {
 export const site = {
   name: "PEKA TRAINING CENTER",
   shortName: "PEKA",
-  motto: ["Se former", "Sauver", "Servir"] as const,
+  motto: "Peka Pharma, plus proche de vous",
   tagline: "Centre de formation en santé à Bamako",
   description:
     "PEKA TRAINING CENTER accompagne les apprenants et les professionnels de santé qui souhaitent développer leurs compétences en secourisme, réanimation et prise en charge préhospitalière.",
@@ -40,10 +41,8 @@ export const site = {
   },
   email: "pekatrainingcenter@gmail.com",
   phones: [
-    { display: "+223 76 72 70 59", e164: "+22376727059", whatsapp: true },
-    { display: "+223 65 68 65 35", e164: "+22365686535", whatsapp: false },
-    { display: "+223 74 10 28 32", e164: "+22374102832", whatsapp: false },
-    { display: "+223 76 51 01 11", e164: "+22376510111", whatsapp: false },
+    { display: "+223\u00a076\u00a072\u00a070\u00a059", e164: "+22376727059", whatsapp: true },
+    { display: "+223\u00a065\u00a068\u00a065\u00a035", e164: "+22365686535", whatsapp: false },
   ] satisfies PhoneNumber[],
   whatsappGroupUrl: "https://chat.whatsapp.com/K7sBzMB8Dgh6mnwWAmViHh",
   socials: [

@@ -18,7 +18,7 @@ export const meta: Route.MetaFunction = () =>
   pageMeta({
     title: "À propos — Centre de formation aux urgences à Bamako",
     description:
-      "PEKA TRAINING CENTER, centre de formation en santé à Baco Djicoroni ACI, Bamako : secourisme, réanimation et prise en charge préhospitalière. Se former • Sauver • Servir.",
+      "PEKA TRAINING CENTER, centre de formation en santé à Baco Djicoroni ACI, Bamako : secourisme, réanimation et prise en charge préhospitalière. Peka Pharma, plus proche de vous.",
     path: "/a-propos",
     image: `/images/photos/${photos.participants.id}.jpg`,
     imageAlt: photos.participants.alt,

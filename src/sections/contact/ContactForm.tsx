@@ -4,13 +4,14 @@ import { useSearchParams } from "react-router";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { buttonVariants } from "~/components/ui/button";
 import { site, whatsappContact } from "~/data/site";
-import { findTraining, trainingDisplayName, trainings } from "~/data/trainings";
+import { findTraining } from "~/data/trainings";
 import { cn } from "~/lib/cn";
 import { inquiryLink, type Inquiry, type InquiryChannel } from "~/lib/inquiry";
 import { CONTACT_FORM_ANCHOR, TRAINING_QUERY_PARAM } from "~/sections/trainings/contact-path";
 import { FormField, fieldClassName } from "./FormField";
+import { TrainingChoice } from "./TrainingChoice";
 
-const EMPTY_INQUIRY: Inquiry = { fullName: "", phone: "", email: "", trainingSlug: "", message: "" };
+const EMPTY_INQUIRY: Inquiry = { fullName: "", phone: "", email: "", trainingSlugs: [], message: "" };
 
 const CONFIRMATIONS: Record<InquiryChannel, string> = {
   whatsapp: `Votre message est prêt dans WhatsApp : il ne vous reste qu'à appuyer sur « Envoyer » pour le transmettre au ${whatsappContact.display}.`,
@@ -29,10 +30,10 @@ export function ContactForm() {
   // Présélection de la formation depuis « Demander des informations » (?formation=bls).
   useEffect(() => {
     const slug = searchParams.get(TRAINING_QUERY_PARAM);
-    if (findTraining(slug ?? undefined)) setInquiry((current) => ({ ...current, trainingSlug: slug! }));
+    if (findTraining(slug ?? undefined)) setInquiry((current) => ({ ...current, trainingSlugs: [slug!] }));
   }, [searchParams]);
 
-  const update = (field: keyof Inquiry) => (value: string) => {
+  const update = <Field extends keyof Inquiry>(field: Field) => (value: Inquiry[Field]) => {
     setInquiry((current) => ({ ...current, [field]: value }));
     setSentVia(null);
   };
@@ -79,7 +80,7 @@ export function ContactForm() {
             className={fieldClassName}
           />
         </FormField>
-        <FormField label="Adresse e-mail" htmlFor="email" hint="Facultatif">
+        <FormField label="Adresse e-mail" htmlFor="email" hint="Facultatif" className="sm:col-span-2">
           <input
             id="email"
             name="email"
@@ -90,22 +91,7 @@ export function ContactForm() {
             className={fieldClassName}
           />
         </FormField>
-        <FormField label="Formation souhaitée" htmlFor="training">
-          <select
-            id="training"
-            name="training"
-            value={inquiry.trainingSlug}
-            onChange={(event) => update("trainingSlug")(event.target.value)}
-            className={cn(fieldClassName, "appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%234f5d75%22%20stroke-width=%222%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[length:1.1rem] bg-[right_1rem_center] bg-no-repeat pr-10")}
-          >
-            <option value="">Je ne sais pas encore</option>
-            {trainings.map((training) => (
-              <option key={training.slug} value={training.slug}>
-                {trainingDisplayName(training)}
-              </option>
-            ))}
-          </select>
-        </FormField>
+        <TrainingChoice selected={inquiry.trainingSlugs} onChange={update("trainingSlugs")} className="sm:col-span-2" />
         <FormField label="Message" htmlFor="message" hint="Facultatif" className="sm:col-span-2">
           <textarea
             id="message"
@@ -153,7 +139,7 @@ function trimmed(inquiry: Inquiry): Inquiry {
     fullName: inquiry.fullName.trim(),
     phone: inquiry.phone.trim(),
     email: inquiry.email.trim(),
-    trainingSlug: inquiry.trainingSlug,
+    trainingSlugs: inquiry.trainingSlugs,
     message: inquiry.message.trim(),
   };
 }

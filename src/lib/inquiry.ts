@@ -11,16 +11,19 @@ export interface Inquiry {
   fullName: string;
   phone: string;
   email: string;
-  /** Slug de la formation, ou chaîne vide si non précisée. */
-  trainingSlug: string;
+  /** Slugs des formations choisies (vide si non précisé). */
+  trainingSlugs: string[];
   message: string;
 }
 
 export type InquiryChannel = "whatsapp" | "email";
 
-function trainingLabel(slug: string): string {
-  const training = findTraining(slug);
-  return training ? trainingDisplayName(training) : "Non précisée";
+function trainingsLabel(slugs: string[]): string {
+  const names = slugs
+    .map((slug) => findTraining(slug))
+    .filter((training) => training !== undefined)
+    .map(trainingDisplayName);
+  return names.length > 0 ? names.join(", ") : "Non précisée";
 }
 
 export function formatInquiry(inquiry: Inquiry): string {
@@ -32,7 +35,7 @@ export function formatInquiry(inquiry: Inquiry): string {
     `Nom complet : ${inquiry.fullName}`,
     `Téléphone : ${inquiry.phone}`,
     inquiry.email ? `E-mail : ${inquiry.email}` : null,
-    `Formation souhaitée : ${trainingLabel(inquiry.trainingSlug)}`,
+    `${inquiry.trainingSlugs.length > 1 ? "Formations souhaitées" : "Formation souhaitée"} : ${trainingsLabel(inquiry.trainingSlugs)}`,
   ];
   if (inquiry.message) lines.push("", "Message :", inquiry.message);
   return lines.filter((line) => line !== null).join("\n");
@@ -42,6 +45,6 @@ export function formatInquiry(inquiry: Inquiry): string {
 export function inquiryLink(inquiry: Inquiry, channel: InquiryChannel): string {
   const body = formatInquiry(inquiry);
   if (channel === "whatsapp") return whatsappLink(body);
-  const subject = `Demande d'informations — ${trainingLabel(inquiry.trainingSlug)}`;
+  const subject = `Demande d'informations — ${trainingsLabel(inquiry.trainingSlugs)}`;
   return mailtoLink(subject, body);
 }

@@ -6,7 +6,7 @@
  * Volontairement absents tant qu'ils ne sont pas communiqués par le centre :
  * durées, tarifs, prérequis, dates de sessions, certifications délivrées.
  */
-import { photos, type Photo } from "./photos";
+import { trainingVisuals, type Photo } from "./photos";
 
 /** Couleur repère issue des pictogrammes du logo. */
 export type TrainingAccent = "red" | "blue" | "green" | "orange";
@@ -49,7 +49,7 @@ export const trainings: Training[] = [
     ],
     accent: "red",
     icon: "heart-pulse",
-    photo: photos.bls,
+    photo: trainingVisuals.bls,
     seo: {
       title: "Formation BLS au Mali — Réanimation cardio-pulmonaire à Bamako",
       description:
@@ -74,7 +74,7 @@ export const trainings: Training[] = [
     ],
     accent: "blue",
     icon: "activity",
-    photo: photos.acls,
+    photo: trainingVisuals.acls,
     seo: {
       title: "Formation ACLS au Mali — Urgences cardiovasculaires à Bamako",
       description:
@@ -100,7 +100,7 @@ export const trainings: Training[] = [
     ],
     accent: "green",
     icon: "ambulance",
-    photo: photos.attelles,
+    photo: trainingVisuals.phtls,
     seo: {
       title: "Formation PHTLS au Mali — Prise en charge préhospitalière",
       description:
@@ -126,7 +126,7 @@ export const trainings: Training[] = [
     ],
     accent: "orange",
     icon: "briefcase-medical",
-    photo: photos.heimlich,
+    photo: trainingVisuals.premiersSecours,
     seo: {
       title: "Formation premiers secours à Bamako — First Aid Level 1",
       description:

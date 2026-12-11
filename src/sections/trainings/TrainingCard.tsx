@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
-import { trainingIcons } from "~/components/icons/iconMaps";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { buttonVariants } from "~/components/ui/button";
 import { trainingPath, type Training } from "~/data/trainings";
@@ -17,7 +16,6 @@ interface TrainingCardProps {
 
 /** Carte de formation : photo, acronyme, description, demande d'informations. */
 export function TrainingCard({ training, headingLevel: Heading = "h3", priority = false }: TrainingCardProps) {
-  const Icon = trainingIcons[training.icon];
   const accent = accentStyles[training.accent];
   const path = trainingPath(training);
 
@@ -28,16 +26,10 @@ export function TrainingCard({ training, headingLevel: Heading = "h3", priority 
           photo={training.photo}
           priority={priority}
           sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"
-          className="aspect-[4/3]"
-          imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+          className="aspect-[3/2]"
+          imgClassName="object-left transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
           decorative
         />
-        <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 py-1.5 pr-3.5 pl-1.5 font-display text-sm font-extrabold text-navy-900 shadow-soft">
-          <span className={cn("flex size-7 items-center justify-center rounded-full text-white", accent.bg)}>
-            <Icon className="size-4" aria-hidden="true" />
-          </span>
-          {training.acronym}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -49,9 +41,9 @@ export function TrainingCard({ training, headingLevel: Heading = "h3", priority 
         <p className={cn("mt-1.5 text-sm font-semibold", accent.text)}>{training.frenchName}</p>
         <p className="mt-4 flex-1 leading-relaxed text-muted">{training.summary}</p>
 
-        <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
-          <Link to={contactPathFor(training)} className={buttonVariants({ size: "sm" })}>
-            Demander des informations
+        <div className="relative z-10 mt-6 flex items-center gap-3 border-t border-line pt-5">
+          <Link to={contactPathFor(training)} className={cn(buttonVariants({ size: "sm" }), "min-w-0 flex-1")}>
+            Se renseigner
           </Link>
           <Link
             to={path}

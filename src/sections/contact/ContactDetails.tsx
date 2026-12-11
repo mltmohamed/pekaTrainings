@@ -37,10 +37,10 @@ export function ContactDetails() {
       </DetailBlock>
 
       <DetailBlock icon={<Phone className="size-5" aria-hidden="true" />} title="Téléphones">
-        <ul className="grid gap-x-6 gap-y-2 text-lg font-semibold sm:grid-cols-2">
+        <ul className="space-y-3">
           {site.phones.map((phone) => (
-            <li key={phone.e164} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <a href={telLink(phone)} className={linkClass}>
+            <li key={phone.e164} className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <a href={telLink(phone)} className={`${linkClass} text-lg font-semibold whitespace-nowrap tabular-nums`}>
                 {phone.display}
               </a>
               {phone.whatsapp && (

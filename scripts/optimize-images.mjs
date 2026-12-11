@@ -40,8 +40,21 @@ const PHOTOS = {
   // photo_2026-12-10_19-25-36.jpg : doublon exact de 19-25-35, volontairement exclu.
 };
 
-async function optimizePhoto(source, name) {
-  const input = sharp(path.join(SOURCE_DIR, source)).rotate();
+/**
+ * Visuels des formations : une planche de 4 vignettes (2×2) séparées par des filets blancs,
+ * découpée en une image par formation (zones mesurées sur l'original de 1536×1024).
+ */
+const TRAINING_SHEET = "Formation aux gestes d’urgence PEKA.png";
+const TRAINING_VISUALS = {
+  "visuel-formation-bls": { left: 2, top: 2, width: 762, height: 504 },
+  "visuel-formation-acls": { left: 772, top: 2, width: 762, height: 504 },
+  "visuel-formation-phtls": { left: 2, top: 518, width: 762, height: 504 },
+  "visuel-formation-premiers-secours": { left: 772, top: 518, width: 762, height: 504 },
+};
+
+async function optimizePhoto(source, name, region) {
+  let input = sharp(path.join(SOURCE_DIR, source)).rotate();
+  if (region) input = sharp(await input.extract(region).toBuffer());
   const { width } = await input.metadata();
   const widths = [...new Set(WIDTHS.map((w) => Math.min(w, width)))];
 
@@ -101,6 +114,10 @@ await mkdir(BRAND_OUT, { recursive: true });
 
 for (const [source, name] of Object.entries(PHOTOS)) {
   const widths = await optimizePhoto(source, name);
+  console.log(`✓ ${name} [${widths.join(", ")}]`);
+}
+for (const [name, region] of Object.entries(TRAINING_VISUALS)) {
+  const widths = await optimizePhoto(TRAINING_SHEET, name, region);
   console.log(`✓ ${name} [${widths.join(", ")}]`);
 }
 await buildLogo();

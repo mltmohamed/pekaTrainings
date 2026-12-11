@@ -24,6 +24,38 @@ const definePhoto = (id: string, alt: string, caption: string, width: number, he
   widths: [480, 800, width].filter((w, i, all) => w <= width && all.indexOf(w) === i),
 });
 
+/** Visuels des formations (découpés dans la planche fournie par le centre ; libellé intégré à l'image). */
+export const trainingVisuals = {
+  bls: definePhoto(
+    "visuel-formation-bls",
+    "Visuel BLS – Basic Life Support : un formateur PEKA réalise des compressions thoraciques sur un mannequin devant des participants en blouse blanche",
+    "BLS – Basic Life Support",
+    762,
+    504,
+  ),
+  acls: definePhoto(
+    "visuel-formation-acls",
+    "Visuel ACLS – Advanced Cardiovascular Life Support : une formatrice PEKA commente le tracé d'un moniteur cardiaque avec des soignants",
+    "ACLS – Advanced Cardiovascular Life Support",
+    762,
+    504,
+  ),
+  phtls: definePhoto(
+    "visuel-formation-phtls",
+    "Visuel PHTLS – Prehospital Trauma Life Support : des formateurs PEKA maintiennent la tête d'une victime portant un collier cervical",
+    "PHTLS – Prehospital Trauma Life Support",
+    762,
+    504,
+  ),
+  premiersSecours: definePhoto(
+    "visuel-formation-premiers-secours",
+    "Visuel First Aid Level 1 – Premiers secours : une formatrice PEKA pose un bandage sur l'avant-bras d'un participant, trousse de secours à côté",
+    "First Aid Level 1 – Premiers secours",
+    762,
+    504,
+  ),
+} satisfies Record<string, Photo>;
+
 export const photos = {
   immobilisation: definePhoto(
     "immobilisation-plan-dur-collier-cervical",

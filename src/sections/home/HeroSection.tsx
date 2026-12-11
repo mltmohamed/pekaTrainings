@@ -98,7 +98,7 @@ export function HeroSection() {
           <div className="relative mx-4 -mt-12 rounded-2xl bg-navy-950 p-5 text-white shadow-lift sm:mx-auto sm:max-w-sm lg:absolute lg:bottom-10 lg:-left-14 lg:mx-0 lg:mt-0 lg:w-72">
             <p className="font-display text-[0.68rem] font-bold tracking-[0.24em] text-care-500 uppercase">Notre devise</p>
             <p className="mt-2 font-display text-lg leading-snug font-extrabold">
-              Se former <span className="text-care-500">•</span> Sauver <span className="text-care-500">•</span> Servir
+              {site.motto}
             </p>
             <EcgLine className="mt-3 h-5 text-care-500" />
           </div>

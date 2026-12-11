@@ -1,13 +1,9 @@
+import { MapPin } from "lucide-react";
 import { EcgLine } from "~/components/brand/EcgLine";
 import { Reveal } from "~/components/common/Reveal";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { photos } from "~/data/photos";
-
-const MOTTO = [
-  { word: "Se former.", line: "Acquérir les connaissances et la méthode." },
-  { word: "Sauver.", line: "Transformer le savoir en gestes qui comptent." },
-  { word: "Servir.", line: "Mettre ses compétences au service des autres." },
-];
+import { site } from "~/data/site";
 
 /** Section signature : la devise en grande typographie sur une photo de mise en situation. */
 export function MottoSection() {
@@ -26,26 +22,27 @@ export function MottoSection() {
       />
 
       <div className="container-site">
-        <h2 id="devise-title" className="eyebrow text-care-500">
+        <p className="eyebrow text-care-500">
           <span className="h-px w-6 bg-care-500" aria-hidden="true" />
           Notre devise
-        </h2>
+        </p>
 
-        <ul className="mt-10 space-y-6 sm:space-y-4">
-          {MOTTO.map((item, index) => (
-            <Reveal
-              as="li"
-              key={item.word}
-              delay={index * 140}
-              className="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-8"
-            >
-              <span className="font-display text-[3.4rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-[6rem] lg:text-[8.5rem]">
-                {index === 1 ? <span className="text-editorial font-normal text-care-500">{item.word}</span> : item.word}
-              </span>
-              <span className="max-w-[15rem] pb-2 text-base leading-snug text-brand-100/80 sm:pb-4 lg:pb-6">{item.line}</span>
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal>
+          <h2
+            id="devise-title"
+            className="mt-10 font-display text-white text-[3rem] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-[5.5rem] lg:text-[7.5rem]"
+          >
+            Peka Pharma,{" "}
+            <span className="text-editorial block font-normal text-care-500">plus proche de vous.</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={140}>
+          <p className="mt-10 flex max-w-xl items-start gap-3 text-lg leading-relaxed text-brand-100/85">
+            <MapPin className="mt-1 size-5 shrink-0 text-care-500" aria-hidden="true" />
+            Des formations aux gestes d'urgence proposées au cœur de Bamako, à {site.address.street}.
+          </p>
+        </Reveal>
 
         <EcgLine animated className="mt-14 h-10 text-care-500/70" />
       </div>
