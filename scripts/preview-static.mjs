@@ -1,6 +1,6 @@
 /**
  * Prévisualise le build statique comme le ferait Nginx sur le VPS :
- * fichier exact → dossier/index.html → page 404 (statut 404).
+ * fichier exact → dossier/index.html → page 404 de la langue (statut 404).
  * Usage : npm run build && npm run preview   (port : PORT=4173 par défaut)
  */
 import { createReadStream } from "node:fs";
@@ -42,7 +42,8 @@ async function resolveFile(urlPath) {
 createServer(async (request, response) => {
   const { pathname } = new URL(request.url ?? "/", "http://localhost");
   const file = await resolveFile(pathname);
-  const target = file ?? path.join(ROOT, "404/index.html");
+  const notFoundPage = pathname.startsWith("/en/") ? "en/404/index.html" : "404/index.html";
+  const target = file ?? path.join(ROOT, notFoundPage);
   response.writeHead(file ? 200 : 404, {
     "Content-Type": TYPES[path.extname(target)] ?? "application/octet-stream",
   });

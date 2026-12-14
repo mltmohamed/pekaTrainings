@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
+import { localeFromPath, localeInfo } from "~/i18n/config";
 import { env } from "~/lib/env";
 import { organizationSchema } from "~/seo/schemas";
 import type { Route } from "./+types/root";
@@ -20,8 +21,9 @@ export const links: Route.LinksFunction = () => [
 const enableJsClass = "document.documentElement.classList.add('js')";
 
 export function Layout({ children }: { children: ReactNode }) {
+  const locale = localeFromPath(useLocation().pathname);
   return (
-    <html lang="fr">
+    <html lang={localeInfo[locale].htmlLang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -33,7 +35,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(locale)) }}
         />
       </head>
       <body>

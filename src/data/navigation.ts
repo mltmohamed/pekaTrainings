@@ -1,13 +1,7 @@
-/** Liens de navigation principaux (en-tête, menu mobile, pied de page). */
-export interface NavigationLink {
-  label: string;
-  to: string;
-}
+/**
+ * Pages de la navigation principale (en-tête, menu mobile, pied de page), dans l'ordre d'affichage.
+ * Libellés : messages `nav` de chaque langue ; adresses : i18n/paths.ts.
+ */
+import type { PageKey } from "~/i18n/paths";
 
-export const mainNavigation: NavigationLink[] = [
-  { label: "Accueil", to: "/" },
-  { label: "Nos formations", to: "/formations" },
-  { label: "À propos", to: "/a-propos" },
-  { label: "Galerie", to: "/galerie" },
-  { label: "Contact", to: "/contact" },
-];
+export const mainNavigation: PageKey[] = ["home", "trainings", "about", "gallery", "contact"];

@@ -1,46 +1,52 @@
 import { PageIntro } from "~/components/common/PageIntro";
+import { trainings } from "~/data/trainings";
+import { localeFromPath } from "~/i18n/config";
+import { getMessages } from "~/i18n/messages";
+import { pageAlternates } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 import { CommunitySection } from "~/sections/home/CommunitySection";
-import { TrainingsGrid } from "~/sections/trainings/TrainingsGrid";
 import { PracticalInfoNotice } from "~/sections/trainings/PracticalInfoNotice";
+import { TrainingsGrid } from "~/sections/trainings/TrainingsGrid";
+import { pageBreadcrumbs } from "~/seo/breadcrumbs";
 import { pageMeta } from "~/seo/meta";
 import { preloadPhoto } from "~/seo/preload";
 import { breadcrumbSchema } from "~/seo/schemas";
-import { trainings } from "~/data/trainings";
 import type { Route } from "./+types/TrainingsPage";
 
-const BREADCRUMBS = [
-  { name: "Accueil", path: "/" },
-  { name: "Nos formations", path: "/formations" },
-];
-
-export const meta: Route.MetaFunction = () =>
-  pageMeta({
-    title: "Formations BLS, ACLS, PHTLS et premiers secours à Bamako",
-    description:
-      "Découvrez les formations de PEKA TRAINING CENTER à Bamako : BLS (réanimation cardio-pulmonaire), ACLS, PHTLS (prise en charge préhospitalière) et First Aid Level 1 (premiers secours).",
-    path: "/formations",
-    schemas: [breadcrumbSchema(BREADCRUMBS)],
+export const meta: Route.MetaFunction = ({ location }) => {
+  const locale = localeFromPath(location.pathname);
+  const page = getMessages(locale).pages.trainings;
+  return pageMeta({
+    locale,
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: pageAlternates("trainings"),
+    schemas: [breadcrumbSchema(pageBreadcrumbs(locale, "trainings"))],
   });
+};
 
 /** Photo de la première carte (LCP sur mobile). */
 export const links: Route.LinksFunction = () => [
-  preloadPhoto(trainings[0].photo, "(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"),
+  preloadPhoto(trainings[0].photo, "(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"),
 ];
 
 export default function TrainingsPage() {
+  const { locale, t } = useI18n();
+  const page = t.pages.trainings;
+
   return (
     <>
       <PageIntro
-        breadcrumbs={BREADCRUMBS}
-        eyebrow="Nos formations"
+        breadcrumbs={pageBreadcrumbs(locale, "trainings")}
+        eyebrow={t.nav.trainings}
         title={
           <>
-            Des formations pour agir <span className="text-editorial text-brand-600">quand chaque minute compte.</span>
+            {page.title.lead} <span className="text-editorial text-brand-600">{page.title.highlight}</span>
           </>
         }
-        intro="Secourisme, réanimation cardio-pulmonaire et prise en charge préhospitalière : quatre programmes théoriques et pratiques proposés à Bamako, pour les apprenants comme pour les professionnels de santé."
+        intro={page.intro}
       />
-      <section aria-label="Liste des formations" className="py-16 sm:py-24">
+      <section aria-label={page.listLabel} className="py-16 sm:py-24">
         <div className="container-site">
           <TrainingsGrid headingLevel="h2" aboveTheFold />
           <PracticalInfoNotice className="mt-14" />

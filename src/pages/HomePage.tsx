@@ -1,5 +1,8 @@
 import { photos } from "~/data/photos";
 import { site } from "~/data/site";
+import { localeFromPath } from "~/i18n/config";
+import { getMessages } from "~/i18n/messages";
+import { pageAlternates } from "~/i18n/paths";
 import { CommunitySection } from "~/sections/home/CommunitySection";
 import { GalleryPreviewSection } from "~/sections/home/GalleryPreviewSection";
 import { HeroSection } from "~/sections/home/HeroSection";
@@ -13,14 +16,17 @@ import { preloadPhoto } from "~/seo/preload";
 import { websiteSchema } from "~/seo/schemas";
 import type { Route } from "./+types/HomePage";
 
-export const meta: Route.MetaFunction = () =>
-  pageMeta({
-    title: `${site.name} — Centre de formation en santé à Bamako`,
-    description:
-      "Formations en premiers secours, réanimation cardio-pulmonaire et prise en charge préhospitalière à Bamako : BLS, ACLS, PHTLS et First Aid Level 1 avec PEKA TRAINING CENTER.",
-    path: "/",
-    schemas: [websiteSchema()],
+export const meta: Route.MetaFunction = ({ location }) => {
+  const locale = localeFromPath(location.pathname);
+  const page = getMessages(locale).pages.home;
+  return pageMeta({
+    locale,
+    title: page.metaTitle(site.name),
+    description: page.metaDescription,
+    alternates: pageAlternates("home"),
+    schemas: [websiteSchema(locale)],
   });
+};
 
 /** Précharge la photo du hero (élément LCP) au format le plus léger. */
 export const links: Route.LinksFunction = () => [

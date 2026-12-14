@@ -7,6 +7,8 @@ import { Reveal } from "~/components/common/Reveal";
 import { SectionHeading } from "~/components/common/SectionHeading";
 import { buttonVariants } from "~/components/ui/button";
 import { galleryPhotos, photos } from "~/data/photos";
+import { pagePath } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 
 /**
@@ -26,6 +28,8 @@ const previewPhotos = PREVIEW.map((item) => item.photo);
 /** Aperçu de la galerie : des images réelles des séances, avec visionneuse. */
 export function GalleryPreviewSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { locale, t } = useI18n();
+  const { title } = t.galleryPreview;
 
   return (
     <section aria-labelledby="galerie-title" className="py-20 sm:py-28">
@@ -33,17 +37,17 @@ export function GalleryPreviewSection() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="galerie-title"
-            eyebrow="En images"
+            eyebrow={t.galleryPreview.eyebrow}
             title={
               <>
-                Au cœur de nos <span className="text-editorial text-brand-600">séances pratiques.</span>
+                {title.lead} <span className="text-editorial text-brand-600">{title.highlight}</span>
               </>
             }
-            intro="Immobilisation, défibrillation, désobstruction des voies aériennes : des photos prises pendant les formations du centre."
+            intro={t.galleryPreview.intro}
           />
           <Reveal>
-            <Link to="/galerie" className={cn(buttonVariants({ variant: "outline" }))}>
-              Voir toute la galerie ({galleryPhotos.length} photos)
+            <Link to={pagePath("gallery", locale)} className={cn(buttonVariants({ variant: "outline" }))}>
+              {t.galleryPreview.seeAll(galleryPhotos.length)}
               <ArrowRight aria-hidden="true" />
             </Link>
           </Reveal>

@@ -1,5 +1,6 @@
 import { socialIcons } from "~/components/icons/SocialIcons";
 import { site } from "~/data/site";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 
 interface SocialLinksProps {
@@ -10,6 +11,7 @@ interface SocialLinksProps {
 
 /** Liens ronds vers les réseaux sociaux du centre (≥ 44 px pour le tactile). */
 export function SocialLinks({ tone = "default", className }: SocialLinksProps) {
+  const { t } = useI18n();
   return (
     <ul className={cn("flex items-center gap-2", className)}>
       {site.socials.map((social) => {
@@ -29,7 +31,7 @@ export function SocialLinks({ tone = "default", className }: SocialLinksProps) {
             >
               <Icon className="size-[1.15rem]" />
               <span className="sr-only">
-                {site.name} sur {social.label}
+                {t.common.socialProfile(site.name, social.label)}
               </span>
             </a>
           </li>

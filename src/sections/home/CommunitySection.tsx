@@ -3,10 +3,13 @@ import { EcgLine } from "~/components/brand/EcgLine";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { buttonVariants } from "~/components/ui/button";
 import { site } from "~/data/site";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 
 /** Appel à rejoindre le groupe WhatsApp officiel du centre. */
 export function CommunitySection() {
+  const { t } = useI18n();
+  const { title } = t.community;
   return (
     <section aria-labelledby="communaute-title" className="pb-20 sm:pb-28">
       <div className="container-site">
@@ -14,13 +17,12 @@ export function CommunitySection() {
           <EcgLine className="absolute inset-x-0 top-1/2 h-24 -translate-y-1/2 text-white/10" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
             <div>
-              <p className="font-display text-xs font-bold tracking-[0.2em] text-white/80 uppercase">Communauté PEKA</p>
+              <p className="font-display text-xs font-bold tracking-[0.2em] text-white/80 uppercase">{t.community.eyebrow}</p>
               <h2 id="communaute-title" className="mt-3 text-3xl leading-tight font-extrabold text-white sm:text-4xl">
-                Rejoignez la communauté <span className="text-editorial">PEKA</span> sur WhatsApp.
+                {title.lead} <span className="text-editorial">{title.highlight}</span> {title.trail}
               </h2>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
-                Rejoignez le groupe officiel de PEKA TRAINING CENTER pour rester informé et échanger avec la
-                communauté du centre.
+                {t.community.text}
               </p>
             </div>
             <a
@@ -30,7 +32,7 @@ export function CommunitySection() {
               className={cn(buttonVariants({ variant: "light", size: "lg" }), "text-care-700 [&_svg]:text-care-600")}
             >
               <WhatsAppIcon />
-              Rejoindre le groupe
+              {t.community.join}
             </a>
           </div>
         </Reveal>

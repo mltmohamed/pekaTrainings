@@ -17,7 +17,3 @@ export function mailtoLink(subject?: string, body?: string): string {
   const query = params.toString().replace(/\+/g, "%20");
   return `mailto:${site.email}${query ? `?${query}` : ""}`;
 }
-
-export function trainingInquiryMessage(trainingName: string): string {
-  return `Bonjour PEKA TRAINING CENTER, je souhaite avoir des informations sur la formation ${trainingName}.`;
-}

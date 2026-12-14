@@ -2,7 +2,9 @@
  * Identité et coordonnées de PEKA TRAINING CENTER.
  * Source unique : toute modification ici se répercute sur l'ensemble du site
  * (en-tête, pied de page, contact, données structurées).
+ * Les textes déclinés par langue sont au format { fr, en }.
  */
+import type { Localized } from "../i18n/config";
 
 /** Numéro affiché avec des espaces insécables (\u00a0) : il ne se coupe jamais en fin de ligne. */
 export interface PhoneNumber {
@@ -28,10 +30,18 @@ export interface SocialLink {
 export const site = {
   name: "PEKA TRAINING CENTER",
   shortName: "PEKA",
-  motto: "Peka Pharma, plus proche de vous",
-  tagline: "Centre de formation en santé à Bamako",
-  description:
-    "PEKA TRAINING CENTER accompagne les apprenants et les professionnels de santé qui souhaitent développer leurs compétences en secourisme, réanimation et prise en charge préhospitalière.",
+  motto: {
+    fr: "Peka Training Center, plus proche de vous",
+    en: "Peka Training Center, closer to you",
+  } satisfies Localized<string>,
+  tagline: {
+    fr: "Centre de formation en santé à Bamako",
+    en: "Healthcare training centre in Bamako",
+  } satisfies Localized<string>,
+  description: {
+    fr: "PEKA TRAINING CENTER accompagne les apprenants et les professionnels de santé qui souhaitent développer leurs compétences en secourisme, réanimation cardiovasculaire et prise en charge préhospitalière des polytraumatisés.",
+    en: "PEKA TRAINING CENTER supports learners and healthcare professionals who want to build their skills in first aid, cardiopulmonary resuscitation and prehospital care of polytrauma patients.",
+  } satisfies Localized<string>,
   address: {
     street: "Baco Djicoroni ACI",
     city: "Bamako",

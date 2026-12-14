@@ -4,9 +4,12 @@ import { Reveal } from "~/components/common/Reveal";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { photos } from "~/data/photos";
 import { site } from "~/data/site";
+import { useI18n } from "~/i18n/useI18n";
 
 /** Section signature : la devise en grande typographie sur une photo de mise en situation. */
 export function MottoSection() {
+  const { t } = useI18n();
+  const { title } = t.motto;
   return (
     <section aria-labelledby="devise-title" className="relative isolate overflow-hidden bg-navy-900 py-24 text-white sm:py-32">
       <ResponsivePhoto
@@ -24,7 +27,7 @@ export function MottoSection() {
       <div className="container-site">
         <p className="eyebrow text-care-500">
           <span className="h-px w-6 bg-care-500" aria-hidden="true" />
-          Notre devise
+          {t.motto.eyebrow}
         </p>
 
         <Reveal>
@@ -32,15 +35,15 @@ export function MottoSection() {
             id="devise-title"
             className="mt-10 font-display text-white text-[3rem] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-[5.5rem] lg:text-[7.5rem]"
           >
-            Peka Pharma,{" "}
-            <span className="text-editorial block font-normal text-care-500">plus proche de vous.</span>
+            {title.lead}{" "}
+            <span className="text-editorial block font-normal text-care-500">{title.highlight}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={140}>
           <p className="mt-10 flex max-w-xl items-start gap-3 text-lg leading-relaxed text-brand-100/85">
             <MapPin className="mt-1 size-5 shrink-0 text-care-500" aria-hidden="true" />
-            Des formations aux gestes d'urgence proposées au cœur de Bamako, à {site.address.street}.
+            {t.motto.location(site.address.street)}
           </p>
         </Reveal>
 

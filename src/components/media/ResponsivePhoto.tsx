@@ -1,4 +1,5 @@
 import { photoFallback, photoSrc, type Photo } from "~/data/photos";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 
 interface ResponsivePhotoProps {
@@ -22,6 +23,7 @@ export function ResponsivePhoto({
   imgClassName,
   decorative = false,
 }: ResponsivePhotoProps) {
+  const { locale } = useI18n();
   const srcSet = (format: "avif" | "webp") =>
     photo.widths.map((width) => `${photoSrc(photo, width, format)} ${width}w`).join(", ");
 
@@ -31,7 +33,7 @@ export function ResponsivePhoto({
       <source type="image/webp" srcSet={srcSet("webp")} sizes={sizes} />
       <img
         src={photoFallback(photo)}
-        alt={decorative ? "" : photo.alt}
+        alt={decorative ? "" : photo.alt[locale]}
         width={photo.width}
         height={photo.height}
         loading={priority ? "eager" : "lazy"}

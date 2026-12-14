@@ -6,14 +6,18 @@ import { commitmentIcons } from "~/components/icons/iconMaps";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { pillars } from "~/data/commitments";
 import { photos } from "~/data/photos";
+import { pagePath } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 
 interface PresentationSectionProps {
   /** Affiche le lien vers la page « À propos » (accueil uniquement). */
   showAboutLink?: boolean;
 }
 
-/** « Former aujourd'hui les acteurs des urgences de demain. » */
+/** « Forme aujourd'hui les acteurs des urgences de demain. » */
 export function PresentationSection({ showAboutLink = true }: PresentationSectionProps) {
+  const { locale, t } = useI18n();
+  const { presentation } = t;
   return (
     <section aria-labelledby="presentation-title" className="bg-brand-50 py-20 sm:py-28">
       <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
@@ -33,26 +37,27 @@ export function PresentationSection({ showAboutLink = true }: PresentationSectio
         <div className="order-1 lg:order-2 lg:col-span-7">
           <SectionHeading
             id="presentation-title"
-            eyebrow="Le centre"
+            eyebrow={presentation.eyebrow}
             title={
               <>
-                Former aujourd'hui les acteurs des urgences <span className="text-editorial text-brand-600">de demain.</span>
+                {presentation.title.lead}{" "}
+                <span className="text-editorial text-brand-600">{presentation.title.highlight}</span>
               </>
             }
-            intro="PEKA TRAINING CENTER accompagne les apprenants et les professionnels de santé qui souhaitent développer leurs compétences en secourisme, réanimation et prise en charge préhospitalière. Le centre propose des formations théoriques et pratiques pour renforcer les capacités de chacun face aux situations d'urgence."
+            intro={presentation.intro}
           />
 
           <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {pillars.map((pillar, index) => {
               const Icon = commitmentIcons[pillar.icon];
               return (
-                <Reveal as="li" key={pillar.title} delay={index * 80} className="flex gap-4">
+                <Reveal as="li" key={pillar.icon} delay={index * 80} className="flex gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 shadow-soft">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-base font-bold">{pillar.title}</h3>
-                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{pillar.text}</p>
+                    <h3 className="text-base font-bold">{pillar.title[locale]}</h3>
+                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{pillar.text[locale]}</p>
                   </div>
                 </Reveal>
               );
@@ -62,10 +67,10 @@ export function PresentationSection({ showAboutLink = true }: PresentationSectio
           {showAboutLink && (
             <Reveal className="mt-10">
               <Link
-                to="/a-propos"
+                to={pagePath("about", locale)}
                 className="group inline-flex items-center gap-2 font-display font-bold text-brand-600 hover:text-brand-700"
               >
-                Découvrir notre engagement
+                {presentation.aboutLink}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </Reveal>

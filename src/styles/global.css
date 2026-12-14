@@ -40,7 +40,7 @@
 /*
  * Palette dérivée du logo PEKA :
  * bleu nuit / bleu médical (lettrage « PEKA »), vert (« CENTER »),
- * et les quatre couleurs des pictogrammes de formations.
+ * et les couleurs repères des formations (quatre issues du logo, deux complémentaires).
  */
 @theme {
   --font-sans: "Inter Variable", "Inter Variable Fallback", ui-sans-serif, system-ui, sans-serif;
@@ -71,6 +71,8 @@
   --color-accent-blue: #1b4fa0;
   --color-accent-green: #2a8526;
   --color-accent-orange: #a84f08;
+  --color-accent-teal: #0f766e;
+  --color-accent-violet: #6d28d9;
 
   --radius-card: 1.25rem;
   --shadow-soft: 0 1px 2px rgb(11 37 82 / 0.04), 0 12px 32px -12px rgb(11 37 82 / 0.18);

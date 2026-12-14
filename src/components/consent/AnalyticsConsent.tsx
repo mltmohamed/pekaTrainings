@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { buttonVariants } from "~/components/ui/button";
 import { loadAnalytics, readConsent, saveConsent, trackPageView, type ConsentChoice } from "~/lib/analytics";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 import { env } from "~/lib/env";
 
@@ -13,6 +14,7 @@ export function AnalyticsConsent() {
   const { pathname } = useLocation();
   const [choice, setChoice] = useState<ConsentChoice | null | "unknown">("unknown");
   const isFirstPage = useRef(true);
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!env.ga4Id) return;
@@ -41,23 +43,22 @@ export function AnalyticsConsent() {
   return (
     <div
       role="region"
-      aria-label="Consentement à la mesure d'audience"
+      aria-label={t.consent.label}
       className="fixed inset-x-4 bottom-24 z-40 mx-auto max-w-xl rounded-2xl border border-line bg-white p-5 shadow-lift sm:bottom-6"
     >
       <p className="text-sm leading-relaxed text-muted">
-        Nous souhaitons mesurer la fréquentation du site (Google Analytics) pour l'améliorer. Aucune donnée n'est
-        collectée sans votre accord.
+        {t.consent.text}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={() => decide("granted")} className={buttonVariants({ size: "sm" })}>
-          Accepter
+          {t.consent.accept}
         </button>
         <button
           type="button"
           onClick={() => decide("denied")}
           className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
         >
-          Refuser
+          {t.consent.refuse}
         </button>
       </div>
     </div>

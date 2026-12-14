@@ -4,9 +4,12 @@ import { commitmentIcons } from "~/components/icons/iconMaps";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { reasons } from "~/data/commitments";
 import { photos } from "~/data/photos";
+import { useI18n } from "~/i18n/useI18n";
 
 /** « Pourquoi choisir PEKA TRAINING CENTER » — fond bleu nuit, liste numérotée. */
 export function WhyChooseSection() {
+  const { locale, t } = useI18n();
+  const { why } = t;
   return (
     <section aria-labelledby="pourquoi-title" className="relative overflow-hidden bg-navy-950 py-20 text-white sm:py-28">
       <div
@@ -18,13 +21,13 @@ export function WhyChooseSection() {
           <SectionHeading
             id="pourquoi-title"
             tone="light"
-            eyebrow="Pourquoi PEKA"
+            eyebrow={why.eyebrow}
             title={
               <>
-                Une formation qui prépare <span className="text-editorial text-care-500">au terrain.</span>
+                {why.title.lead} <span className="text-editorial text-care-500">{why.title.highlight}</span>
               </>
             }
-            intro="Transmettre des connaissances utiles, renforcer la pratique et contribuer à une meilleure réponse face aux urgences : c'est l'engagement du centre."
+            intro={why.intro}
           />
           <Reveal className="mt-10 overflow-hidden rounded-[1.75rem] ring-1 ring-white/10 max-lg:hidden">
             <ResponsivePhoto photo={photos.moniteur} sizes="34vw" className="aspect-[4/3.4]" />
@@ -37,7 +40,7 @@ export function WhyChooseSection() {
             return (
               <Reveal
                 as="li"
-                key={reason.title}
+                key={reason.icon}
                 delay={index * 90}
                 className="group grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-white/10 py-8 last:border-b sm:grid-cols-[4.5rem_auto_1fr] sm:gap-x-6"
               >
@@ -48,8 +51,8 @@ export function WhyChooseSection() {
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold text-white">{reason.title}</h3>
-                  <p className="mt-2 leading-relaxed text-brand-100/75">{reason.text}</p>
+                  <h3 className="text-xl font-bold text-white">{reason.title[locale]}</h3>
+                  <p className="mt-2 leading-relaxed text-brand-100/75">{reason.text[locale]}</p>
                 </div>
               </Reveal>
             );

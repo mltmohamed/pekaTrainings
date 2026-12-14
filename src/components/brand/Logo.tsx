@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 import { site } from "~/data/site";
+import { pagePath } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 
 interface LogoProps {
@@ -10,8 +12,9 @@ interface LogoProps {
 
 /** Logo officiel + nom du centre, renvoie vers l'accueil. */
 export function Logo({ tone = "default", className }: LogoProps) {
+  const { locale, t } = useI18n();
   return (
-    <Link to="/" className={cn("group inline-flex items-center gap-3", className)}>
+    <Link to={pagePath("home", locale)} className={cn("group inline-flex items-center gap-3", className)}>
       <img
         src={site.logo.small}
         srcSet={`${site.logo.small} 96w, ${site.logo.medium} 192w`}
@@ -38,7 +41,7 @@ export function Logo({ tone = "default", className }: LogoProps) {
         >
           Training Center
         </span>
-        <span className="sr-only"> — accueil</span>
+        <span className="sr-only"> — {t.common.logoHome}</span>
       </span>
     </Link>
   );

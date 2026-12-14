@@ -4,19 +4,15 @@ import { useSearchParams } from "react-router";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { buttonVariants } from "~/components/ui/button";
 import { site, whatsappContact } from "~/data/site";
-import { findTraining } from "~/data/trainings";
+import { findTrainingBySlug } from "~/data/trainings";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 import { inquiryLink, type Inquiry, type InquiryChannel } from "~/lib/inquiry";
 import { CONTACT_FORM_ANCHOR, TRAINING_QUERY_PARAM } from "~/sections/trainings/contact-path";
 import { FormField, fieldClassName } from "./FormField";
 import { TrainingChoice } from "./TrainingChoice";
 
-const EMPTY_INQUIRY: Inquiry = { fullName: "", phone: "", email: "", trainingSlugs: [], message: "" };
-
-const CONFIRMATIONS: Record<InquiryChannel, string> = {
-  whatsapp: `Votre message est prêt dans WhatsApp : il ne vous reste qu'à appuyer sur « Envoyer » pour le transmettre au ${whatsappContact.display}.`,
-  email: `Votre messagerie s'est ouverte avec la demande pré-remplie : envoyez-la à ${site.email}.`,
-};
+const EMPTY_INQUIRY: Inquiry = { fullName: "", phone: "", email: "", trainingIds: [], message: "" };
 
 /**
  * Formulaire de demande d'informations.
@@ -26,12 +22,18 @@ export function ContactForm() {
   const [searchParams] = useSearchParams();
   const [inquiry, setInquiry] = useState<Inquiry>(EMPTY_INQUIRY);
   const [sentVia, setSentVia] = useState<InquiryChannel | null>(null);
+  const { locale, t } = useI18n();
+  const labels = t.contactForm;
+  const confirmations: Record<InquiryChannel, string> = {
+    whatsapp: labels.confirmWhatsapp(whatsappContact.display),
+    email: labels.confirmEmail(site.email),
+  };
 
-  // Présélection de la formation depuis « Demander des informations » (?formation=bls).
+  // Présélection de la formation depuis « Demander des informations » (?formation=bls, ?training=bls).
   useEffect(() => {
-    const slug = searchParams.get(TRAINING_QUERY_PARAM);
-    if (findTraining(slug ?? undefined)) setInquiry((current) => ({ ...current, trainingSlugs: [slug!] }));
-  }, [searchParams]);
+    const training = findTrainingBySlug(searchParams.get(TRAINING_QUERY_PARAM[locale]) ?? undefined, locale);
+    if (training) setInquiry((current) => ({ ...current, trainingIds: [training.id] }));
+  }, [searchParams, locale]);
 
   const update = <Field extends keyof Inquiry>(field: Field) => (value: Inquiry[Field]) => {
     setInquiry((current) => ({ ...current, [field]: value }));
@@ -42,7 +44,7 @@ export function ContactForm() {
     event.preventDefault();
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const channel: InquiryChannel = submitter?.value === "email" ? "email" : "whatsapp";
-    const link = inquiryLink(trimmed(inquiry), channel);
+    const link = inquiryLink(trimmed(inquiry), channel, locale);
 
     if (channel === "whatsapp") window.open(link, "_blank", "noopener,noreferrer");
     else window.location.href = link;
@@ -52,7 +54,7 @@ export function ContactForm() {
   return (
     <form id={CONTACT_FORM_ANCHOR} onSubmit={handleSubmit} className="scroll-mt-28" aria-describedby="form-help">
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormField label="Nom complet" htmlFor="fullName" required>
+        <FormField label={labels.fullName} htmlFor="fullName" required>
           <input
             id="fullName"
             name="fullName"
@@ -64,7 +66,7 @@ export function ContactForm() {
             className={fieldClassName}
           />
         </FormField>
-        <FormField label="Téléphone" htmlFor="phone" required>
+        <FormField label={labels.phone} htmlFor="phone" required>
           <input
             id="phone"
             name="phone"
@@ -73,14 +75,14 @@ export function ContactForm() {
             autoComplete="tel"
             required
             pattern="[+0-9 ().-]{8,20}"
-            title="Numéro de téléphone (8 à 20 chiffres, espaces ou +)"
+            title={labels.phoneTitle}
             placeholder="+223 …"
             value={inquiry.phone}
             onChange={(event) => update("phone")(event.target.value)}
             className={fieldClassName}
           />
         </FormField>
-        <FormField label="Adresse e-mail" htmlFor="email" hint="Facultatif" className="sm:col-span-2">
+        <FormField label={labels.email} htmlFor="email" hint={labels.optional} className="sm:col-span-2">
           <input
             id="email"
             name="email"
@@ -91,14 +93,14 @@ export function ContactForm() {
             className={fieldClassName}
           />
         </FormField>
-        <TrainingChoice selected={inquiry.trainingSlugs} onChange={update("trainingSlugs")} className="sm:col-span-2" />
-        <FormField label="Message" htmlFor="message" hint="Facultatif" className="sm:col-span-2">
+        <TrainingChoice selected={inquiry.trainingIds} onChange={update("trainingIds")} className="sm:col-span-2" />
+        <FormField label={labels.message} htmlFor="message" hint={labels.optional} className="sm:col-span-2">
           <textarea
             id="message"
             name="message"
             rows={5}
             maxLength={1500}
-            placeholder="Vos questions : dates, conditions d'inscription, formation de groupe…"
+            placeholder={labels.messagePlaceholder}
             value={inquiry.message}
             onChange={(event) => update("message")(event.target.value)}
             className={cn(fieldClassName, "min-h-32 resize-y py-3")}
@@ -107,18 +109,17 @@ export function ContactForm() {
       </div>
 
       <p id="form-help" className="mt-5 text-sm leading-relaxed text-muted">
-        Choisissez votre canal : la demande s'ouvre déjà rédigée dans WhatsApp ou dans votre messagerie. Aucune donnée
-        n'est enregistrée sur ce site.
+        {labels.help}
       </p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button type="submit" name="channel" value="whatsapp" className={buttonVariants({ variant: "care", size: "lg" })}>
           <WhatsAppIcon />
-          Envoyer via WhatsApp
+          {labels.sendWhatsapp}
         </button>
         <button type="submit" name="channel" value="email" className={buttonVariants({ variant: "outline", size: "lg" })}>
           <Mail aria-hidden="true" />
-          Envoyer par e-mail
+          {labels.sendEmail}
         </button>
       </div>
 
@@ -126,7 +127,7 @@ export function ContactForm() {
         {sentVia && (
           <p className="flex gap-3 rounded-2xl bg-care-100 p-4 text-sm leading-relaxed text-care-700">
             <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-            {CONFIRMATIONS[sentVia]}
+            {confirmations[sentVia]}
           </p>
         )}
       </div>
@@ -139,7 +140,7 @@ function trimmed(inquiry: Inquiry): Inquiry {
     fullName: inquiry.fullName.trim(),
     phone: inquiry.phone.trim(),
     email: inquiry.email.trim(),
-    trainingSlugs: inquiry.trainingSlugs,
+    trainingIds: inquiry.trainingIds,
     message: inquiry.message.trim(),
   };
 }

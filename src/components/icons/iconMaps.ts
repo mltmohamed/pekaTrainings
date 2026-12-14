@@ -6,7 +6,9 @@ import {
   BriefcaseMedical,
   GraduationCap,
   Hand,
+  HandHelping,
   HeartPulse,
+  Pill,
   ShieldCheck,
   Siren,
   Users,
@@ -20,6 +22,8 @@ export const trainingIcons: Record<TrainingIcon, LucideIcon> = {
   activity: Activity,
   ambulance: Ambulance,
   "briefcase-medical": BriefcaseMedical,
+  "hand-helping": HandHelping,
+  pill: Pill,
 };
 
 export const commitmentIcons: Record<CommitmentIcon, LucideIcon> = {

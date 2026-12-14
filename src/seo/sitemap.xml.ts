@@ -1,29 +1,48 @@
-/** sitemap.xml généré au build à partir du plan du site et du catalogue de formations. */
-import { trainingPath, trainings } from "~/data/trainings";
+/**
+ * sitemap.xml généré au build : chaque page dans chaque langue,
+ * avec ses équivalents déclarés en xhtml:link (hreflang).
+ */
+import { DEFAULT_LOCALE, LOCALES, localeInfo, type Localized } from "~/i18n/config";
+import { pageAlternates, trainingAlternates, type PageKey } from "~/i18n/paths";
+import { trainings } from "~/data/trainings";
 import { absoluteUrl } from "~/lib/env";
 
-const STATIC_PAGES: { path: string; priority: string }[] = [
-  { path: "/", priority: "1.0" },
-  { path: "/formations", priority: "0.9" },
-  { path: "/a-propos", priority: "0.7" },
-  { path: "/galerie", priority: "0.6" },
-  { path: "/contact", priority: "0.8" },
-];
+const PAGE_PRIORITIES: Record<PageKey, string> = {
+  home: "1.0",
+  trainings: "0.9",
+  about: "0.7",
+  gallery: "0.6",
+  contact: "0.8",
+};
+
+function alternateLinks(alternates: Localized<string>): string {
+  const links = LOCALES.map(
+    (locale) =>
+      `    <xhtml:link rel="alternate" hreflang="${localeInfo[locale].htmlLang}" href="${absoluteUrl(alternates[locale])}"/>`,
+  );
+  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(alternates[DEFAULT_LOCALE])}"/>`);
+  return links.join("\n");
+}
 
 export function loader() {
   const lastModified = new Date().toISOString().slice(0, 10);
   const pages = [
-    ...STATIC_PAGES,
-    ...trainings.map((training) => ({ path: trainingPath(training), priority: "0.9" })),
+    ...(Object.keys(PAGE_PRIORITIES) as PageKey[]).map((page) => ({
+      alternates: pageAlternates(page),
+      priority: PAGE_PRIORITIES[page],
+    })),
+    ...trainings.map((training) => ({ alternates: trainingAlternates(training), priority: "0.9" })),
   ];
 
   const urls = pages
-    .map(
-      (page) =>
-        `  <url>\n    <loc>${absoluteUrl(page.path)}</loc>\n    <lastmod>${lastModified}</lastmod>\n    <priority>${page.priority}</priority>\n  </url>`,
+    .flatMap((page) =>
+      LOCALES.map(
+        (locale) =>
+          `  <url>\n    <loc>${absoluteUrl(page.alternates[locale])}</loc>\n${alternateLinks(page.alternates)}\n    <lastmod>${lastModified}</lastmod>\n    <priority>${page.priority}</priority>\n  </url>`,
+      ),
     )
     .join("\n");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 }

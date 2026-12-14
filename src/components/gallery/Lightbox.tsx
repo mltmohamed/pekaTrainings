@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import type { Photo } from "~/data/photos";
 import { useBodyScrollLock } from "~/hooks/useBodyScrollLock";
+import { useI18n } from "~/i18n/useI18n";
 
 interface LightboxProps {
   photos: Photo[];
@@ -20,6 +21,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
   const open = index !== null;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const { locale, t } = useI18n();
   useBodyScrollLock(open);
 
   const go = (step: number) => {
@@ -66,7 +68,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Visionneuse de photos"
+      aria-label={t.gallery.viewerLabel}
       className="fixed inset-0 z-[60] flex flex-col bg-navy-950/95 backdrop-blur-sm"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -82,7 +84,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
           className="inline-flex size-12 items-center justify-center rounded-full hover:bg-white/10"
         >
           <X className="size-6" aria-hidden="true" />
-          <span className="sr-only">Fermer la visionneuse</span>
+          <span className="sr-only">{t.gallery.closeViewer}</span>
         </button>
       </div>
 
@@ -96,16 +98,16 @@ export function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) 
             className="flex min-h-0 justify-center"
             imgClassName="h-auto max-h-[calc(100dvh-10rem)] w-auto max-w-full rounded-xl object-contain shadow-lift"
           />
-          <figcaption className="mt-4 max-w-2xl text-center text-sm text-brand-100/85">{photo.caption}</figcaption>
+          <figcaption className="mt-4 max-w-2xl text-center text-sm text-brand-100/85">{photo.caption[locale]}</figcaption>
         </figure>
 
         <button type="button" onClick={(event) => { event.stopPropagation(); go(-1); }} className={`${navButton} left-2 sm:left-6`}>
           <ChevronLeft className="size-6" aria-hidden="true" />
-          <span className="sr-only">Photo précédente</span>
+          <span className="sr-only">{t.gallery.previous}</span>
         </button>
         <button type="button" onClick={(event) => { event.stopPropagation(); go(1); }} className={`${navButton} right-2 sm:right-6`}>
           <ChevronRight className="size-6" aria-hidden="true" />
-          <span className="sr-only">Photo suivante</span>
+          <span className="sr-only">{t.gallery.next}</span>
         </button>
       </div>
       <div className="h-6 shrink-0" />

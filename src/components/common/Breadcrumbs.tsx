@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
+import { useI18n } from "~/i18n/useI18n";
 
 export interface BreadcrumbItem {
   name: string;
@@ -8,8 +9,9 @@ export interface BreadcrumbItem {
 
 /** Fil d'Ariane (le dernier élément correspond à la page courante). */
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const { t } = useI18n();
   return (
-    <nav aria-label="Fil d'Ariane">
+    <nav aria-label={t.common.breadcrumbLabel}>
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

@@ -2,11 +2,14 @@ import { Menu } from "lucide-react";
 import { useCallback, useState } from "react";
 import { NavLink } from "react-router";
 import { Logo } from "~/components/brand/Logo";
+import { LanguageSwitcher } from "~/components/i18n/LanguageSwitcher";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { buttonVariants } from "~/components/ui/button";
 import { mainNavigation } from "~/data/navigation";
 import { site } from "~/data/site";
 import { useScrolled } from "~/hooks/useScrolled";
+import { pagePath } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 import { cn } from "~/lib/cn";
 import { MobileMenu } from "./MobileMenu";
 
@@ -15,6 +18,7 @@ export function Header() {
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const { locale, t } = useI18n();
 
   return (
     <>
@@ -29,13 +33,13 @@ export function Header() {
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
         <Logo />
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav aria-label={t.header.mainNavLabel} className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {mainNavigation.map((link) => (
-              <li key={link.to}>
+            {mainNavigation.map((page) => (
+              <li key={page}>
                 <NavLink
-                  to={link.to}
-                  end={link.to === "/"}
+                  to={pagePath(page, locale)}
+                  end={page === "home"}
                   className={({ isActive }) =>
                     cn(
                       "relative rounded-full px-4 py-2 font-display text-[0.94rem] font-semibold transition-colors",
@@ -45,7 +49,7 @@ export function Header() {
                 >
                   {({ isActive }) => (
                     <>
-                      {link.label}
+                      {t.nav[page]}
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -62,6 +66,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <a
             href={site.whatsappGroupUrl}
             target="_blank"
@@ -69,7 +74,7 @@ export function Header() {
             className={cn(buttonVariants({ variant: "care", size: "sm" }), "hidden sm:inline-flex")}
           >
             <WhatsAppIcon />
-            Nous rejoindre
+            {t.header.join}
           </a>
           <button
             type="button"
@@ -79,7 +84,7 @@ export function Header() {
             className="inline-flex size-12 items-center justify-center rounded-full text-navy-900 transition-colors hover:bg-brand-50 lg:hidden"
           >
             <Menu className="size-6" aria-hidden="true" />
-            <span className="sr-only">Ouvrir le menu</span>
+            <span className="sr-only">{t.header.openMenu}</span>
           </button>
         </div>
       </div>

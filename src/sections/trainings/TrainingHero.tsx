@@ -7,7 +7,8 @@ import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { buttonVariants } from "~/components/ui/button";
 import { trainingDisplayName, type Training } from "~/data/trainings";
 import { cn } from "~/lib/cn";
-import { trainingInquiryMessage, whatsappLink } from "~/lib/contact-links";
+import { useI18n } from "~/i18n/useI18n";
+import { whatsappLink } from "~/lib/contact-links";
 import { accentStyles } from "~/lib/training-accent";
 import { contactPathFor } from "./contact-path";
 
@@ -20,6 +21,8 @@ interface TrainingHeroProps {
 export function TrainingHero({ training, breadcrumbs }: TrainingHeroProps) {
   const Icon = trainingIcons[training.icon];
   const accent = accentStyles[training.accent];
+  const { locale, t } = useI18n();
+  const labels = t.trainingPage;
 
   return (
     <section className="border-b border-line bg-brand-50">
@@ -30,26 +33,26 @@ export function TrainingHero({ training, breadcrumbs }: TrainingHeroProps) {
             <span className={cn("flex size-7 items-center justify-center rounded-full text-white", accent.bg)}>
               <Icon className="size-4" aria-hidden="true" />
             </span>
-            Formation {training.shortLabel}
+            {labels.badge(training.shortLabel[locale])}
           </p>
           <h1 className="mt-6 text-[2.4rem] leading-[1.04] font-extrabold sm:text-[3.4rem] lg:text-[3.9rem]">
-            {trainingDisplayName(training)}
+            {trainingDisplayName(training, locale)}
           </h1>
-          <p className={cn("mt-3 font-serif text-2xl italic sm:text-3xl", accent.text)}>{training.frenchName}</p>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{training.intro}</p>
+          <p className={cn("mt-3 font-serif text-2xl italic sm:text-3xl", accent.text)}>{training.subtitle[locale]}</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{training.intro[locale]}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link to={contactPathFor(training)} className={buttonVariants({ size: "lg" })}>
-              Demander des informations
+            <Link to={contactPathFor(training, locale)} className={buttonVariants({ size: "lg" })}>
+              {labels.requestInfo}
               <ArrowRight aria-hidden="true" />
             </Link>
             <a
-              href={whatsappLink(trainingInquiryMessage(trainingDisplayName(training)))}
+              href={whatsappLink(t.whatsapp.trainingMessage(trainingDisplayName(training, locale)))}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "outline", size: "lg" }), "[&_svg]:text-care-600")}
             >
               <WhatsAppIcon />
-              Écrire sur WhatsApp
+              {labels.whatsapp}
             </a>
           </div>
         </div>

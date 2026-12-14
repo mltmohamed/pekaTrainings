@@ -4,21 +4,24 @@ import { Reveal } from "~/components/common/Reveal";
 import { WhatsAppIcon } from "~/components/icons/WhatsAppIcon";
 import { buttonVariants } from "~/components/ui/button";
 import { cn } from "~/lib/cn";
+import { pagePath } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 import { whatsappLink } from "~/lib/contact-links";
+import { CONTACT_FORM_ANCHOR } from "./contact-path";
 
 interface PracticalInfoNoticeProps {
-  /** Message WhatsApp pré-rempli (formation précise ou demande générale). */
+  /** Message WhatsApp pré-rempli (formation précise) ; par défaut, demande de dates et conditions. */
   whatsappMessage?: string;
   className?: string;
 }
-
-const DEFAULT_MESSAGE = "Bonjour PEKA TRAINING CENTER, je souhaite connaître les prochaines dates et les conditions d'inscription.";
 
 /**
  * Informations pratiques : durées, dates, tarifs et prérequis ne sont pas publiés
  * tant que le centre ne les a pas communiqués — ils sont donnés sur demande.
  */
-export function PracticalInfoNotice({ whatsappMessage = DEFAULT_MESSAGE, className }: PracticalInfoNoticeProps) {
+export function PracticalInfoNotice({ whatsappMessage, className }: PracticalInfoNoticeProps) {
+  const { locale, t } = useI18n();
+  const labels = t.practicalInfo;
   return (
     <Reveal
       className={cn(
@@ -31,24 +34,24 @@ export function PracticalInfoNotice({ whatsappMessage = DEFAULT_MESSAGE, classNa
           <CalendarDays className="size-5" aria-hidden="true" />
         </span>
         <div>
-          <p className="font-display text-lg font-bold text-navy-900">Dates, durée, tarifs et conditions d'inscription</p>
+          <p className="font-display text-lg font-bold text-navy-900">{labels.title}</p>
           <p className="mt-1 max-w-xl leading-relaxed text-muted">
-            Ces informations vous sont communiquées sur demande, en fonction des prochaines sessions.
+            {labels.text}
           </p>
         </div>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">
         <a
-          href={whatsappLink(whatsappMessage)}
+          href={whatsappLink(whatsappMessage ?? t.whatsapp.scheduleMessage)}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonVariants({ variant: "care" })}
         >
           <WhatsAppIcon />
-          Demander sur WhatsApp
+          {labels.whatsapp}
         </a>
-        <Link to="/contact#formulaire" className={buttonVariants({ variant: "outline" })}>
-          Formulaire de contact
+        <Link to={`${pagePath("contact", locale)}#${CONTACT_FORM_ANCHOR}`} className={buttonVariants({ variant: "outline" })}>
+          {labels.form}
         </Link>
       </div>
     </Reveal>

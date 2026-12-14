@@ -1,45 +1,51 @@
 import { PageIntro } from "~/components/common/PageIntro";
 import { ResponsivePhoto } from "~/components/media/ResponsivePhoto";
 import { photos } from "~/data/photos";
+import { localeFromPath } from "~/i18n/config";
+import { getMessages } from "~/i18n/messages";
+import { pageAlternates } from "~/i18n/paths";
+import { useI18n } from "~/i18n/useI18n";
 import { CommunitySection } from "~/sections/home/CommunitySection";
 import { MottoSection } from "~/sections/home/MottoSection";
 import { PresentationSection } from "~/sections/home/PresentationSection";
 import { WhyChooseSection } from "~/sections/home/WhyChooseSection";
+import { pageBreadcrumbs } from "~/seo/breadcrumbs";
 import { pageMeta } from "~/seo/meta";
 import { breadcrumbSchema } from "~/seo/schemas";
 import type { Route } from "./+types/AboutPage";
 
-const BREADCRUMBS = [
-  { name: "Accueil", path: "/" },
-  { name: "À propos", path: "/a-propos" },
-];
-
-export const meta: Route.MetaFunction = () =>
-  pageMeta({
-    title: "À propos — Centre de formation aux urgences à Bamako",
-    description:
-      "PEKA TRAINING CENTER, centre de formation en santé à Baco Djicoroni ACI, Bamako : secourisme, réanimation et prise en charge préhospitalière. Peka Pharma, plus proche de vous.",
-    path: "/a-propos",
+export const meta: Route.MetaFunction = ({ location }) => {
+  const locale = localeFromPath(location.pathname);
+  const page = getMessages(locale).pages.about;
+  return pageMeta({
+    locale,
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: pageAlternates("about"),
     image: `/images/photos/${photos.participants.id}.jpg`,
-    imageAlt: photos.participants.alt,
-    schemas: [breadcrumbSchema(BREADCRUMBS)],
+    imageAlt: photos.participants.alt[locale],
+    schemas: [breadcrumbSchema(pageBreadcrumbs(locale, "about"))],
   });
+};
 
 export default function AboutPage() {
+  const { locale, t } = useI18n();
+  const page = t.pages.about;
+
   return (
     <>
       <PageIntro
-        breadcrumbs={BREADCRUMBS}
-        eyebrow="À propos"
+        breadcrumbs={pageBreadcrumbs(locale, "about")}
+        eyebrow={t.nav.about}
         title={
           <>
-            Transmettre les gestes <span className="text-editorial text-brand-600">qui sauvent.</span>
+            {page.title.lead} <span className="text-editorial text-brand-600">{page.title.highlight}</span>
           </>
         }
-        intro="Basé à Baco Djicoroni ACI, à Bamako, PEKA TRAINING CENTER s'engage à transmettre des connaissances utiles, à renforcer la pratique et à contribuer à une meilleure réponse face aux urgences."
+        intro={page.intro}
       />
 
-      <section aria-label="Photo des participants" className="py-16 sm:py-24">
+      <section aria-label={page.photoLabel} className="py-16 sm:py-24">
         <div className="container-site">
           <figure className="overflow-hidden rounded-[2rem] shadow-lift">
             <ResponsivePhoto
@@ -49,7 +55,7 @@ export default function AboutPage() {
               className="aspect-[4/3] sm:aspect-[16/8]"
               imgClassName="object-[center_35%]"
             />
-            <figcaption className="sr-only">{photos.participants.caption}</figcaption>
+            <figcaption className="sr-only">{photos.participants.caption[locale]}</figcaption>
           </figure>
         </div>
       </section>
