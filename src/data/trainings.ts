@@ -7,7 +7,7 @@
  * durées, tarifs, prérequis, dates de sessions, certifications délivrées.
  */
 import type { Locale, Localized } from "../i18n/config";
-import { photos, trainingVisuals, type Photo } from "./photos";
+import { trainingVisuals, type Photo } from "./photos";
 
 /** Couleur repère : celles des pictogrammes du logo, puis deux teintes complémentaires. */
 export type TrainingAccent = "red" | "blue" | "green" | "orange" | "teal" | "violet";
@@ -259,7 +259,7 @@ export const trainings: Training[] = [
     skills: { fr: [], en: [] },
     accent: "teal",
     icon: "hand-helping",
-    photo: photos.participants,
+    photo: trainingVisuals.aideSoignant,
     seo: {
       fr: {
         title: "Formation d'aide-soignant(e) à Bamako",
@@ -294,7 +294,7 @@ export const trainings: Training[] = [
     skills: { fr: [], en: [] },
     accent: "violet",
     icon: "pill",
-    photo: photos.coursTheorique,
+    photo: trainingVisuals.delegueMedical,
     seo: {
       fr: {
         title: "Formation de délégué(e) médical(e) à Bamako",

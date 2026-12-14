@@ -52,6 +52,13 @@ const TRAINING_VISUALS = {
   "visuel-formation-premiers-secours": { left: 772, top: 518, width: 762, height: 504 },
 };
 
+/** Seconde planche (métiers) : on retient les deux vignettes du haut. */
+const CAREER_SHEET = "aidesoignantetdelegue.jpeg";
+const CAREER_VISUALS = {
+  "visuel-formation-aide-soignant": { left: 0, top: 0, width: 670, height: 377 },
+  "visuel-formation-delegue-medical": { left: 674, top: 0, width: 670, height: 377 },
+};
+
 async function optimizePhoto(source, name, region) {
   let input = sharp(path.join(SOURCE_DIR, source)).rotate();
   if (region) input = sharp(await input.extract(region).toBuffer());
@@ -118,6 +125,10 @@ for (const [source, name] of Object.entries(PHOTOS)) {
 }
 for (const [name, region] of Object.entries(TRAINING_VISUALS)) {
   const widths = await optimizePhoto(TRAINING_SHEET, name, region);
+  console.log(`✓ ${name} [${widths.join(", ")}]`);
+}
+for (const [name, region] of Object.entries(CAREER_VISUALS)) {
+  const widths = await optimizePhoto(CAREER_SHEET, name, region);
   console.log(`✓ ${name} [${widths.join(", ")}]`);
 }
 await buildLogo();

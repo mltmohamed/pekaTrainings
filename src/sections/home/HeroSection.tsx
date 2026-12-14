@@ -68,7 +68,7 @@ export function HeroSection() {
                 <li key={training.id}>
                   <Link
                     to={trainingPath(training, locale)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white px-4 font-display text-sm font-bold text-navy-900 transition-colors hover:border-brand-200 hover:bg-brand-50"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white px-4 font-display text-sm font-bold text-navy-900 uppercase transition-colors hover:border-brand-200 hover:bg-brand-50"
                   >
                     <span className={cn("size-2 rounded-full", accentStyles[training.accent].dot)} aria-hidden="true" />
                     {training.shortLabel[locale]}

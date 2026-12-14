@@ -74,6 +74,26 @@ export const trainingVisuals = {
     762,
     504,
   ),
+  aideSoignant: definePhoto(
+    "visuel-formation-aide-soignant",
+    {
+      fr: "Visuel Aide-soignant(e) – Soins aux patients : deux aides-soignantes s'occupent d'une patiente alitée sous le regard d'une formatrice PEKA",
+      en: "Nursing assistant – patient care visual: two nursing assistants look after a patient in bed while a PEKA instructor supervises",
+    },
+    { fr: "Aide-soignant(e) – Soins aux patients", en: "Nursing assistant – Patient care" },
+    670,
+    377,
+  ),
+  delegueMedical: definePhoto(
+    "visuel-formation-delegue-medical",
+    {
+      fr: "Visuel Délégué médical – Communication et promotion médicale : une déléguée présente une brochure à un médecin devant des participants",
+      en: "Medical representative visual: a representative presents a brochure to a doctor while trainees look on",
+    },
+    { fr: "Délégué(e) médical(e) – Promotion médicale", en: "Medical representative – Medical promotion" },
+    670,
+    377,
+  ),
 } satisfies Record<string, Photo>;
 
 export const photos = {
